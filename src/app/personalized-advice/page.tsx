@@ -16,6 +16,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { useEffect } from "react";
+import { cn } from "@/lib/utils";
 
 const initialState = {
   data: null,
@@ -69,8 +70,13 @@ export default function PersonalizedAdvicePage() {
         </p>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-8 items-start">
-        <Card className="shadow-lg">
+       <div
+        className={cn(
+          "grid gap-8 items-start",
+          state.data ? "md:grid-cols-2" : "md:grid-cols-1 justify-center"
+        )}
+      >
+         <Card className={cn("shadow-lg", !state.data && "max-w-xl mx-auto w-full")}>
           <CardHeader>
             <CardTitle>Your Farming Details</CardTitle>
           </CardHeader>
