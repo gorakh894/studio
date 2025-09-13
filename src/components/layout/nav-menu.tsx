@@ -8,6 +8,7 @@ import {
   Bot,
   MessageSquare,
   Leaf,
+  MessageCircle,
 } from "lucide-react";
 import {
   SidebarHeader,
@@ -40,6 +41,12 @@ export function NavMenu() {
       label: "Personalized Advice",
       icon: Bot,
       tooltip: "Personalized Advice",
+    },
+     {
+      href: "/chatbot",
+      label: "Agri-Chatbot",
+      icon: MessageCircle,
+      tooltip: "Agri-Chatbot",
     },
     {
       href: "/community",
