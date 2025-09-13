@@ -37,12 +37,6 @@ export function UserNav() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <Link href="/profile">
-            <DropdownMenuItem>
-              <User />
-              Profile
-            </DropdownMenuItem>
-          </Link>
           <DropdownMenuItem>
             <CreditCard />
             Billing

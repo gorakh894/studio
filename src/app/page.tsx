@@ -23,6 +23,7 @@ interface Message {
   role: "user" | "bot";
   content: string;
   audioDataUri?: string;
+  timestamp: string;
 }
 
 export default function DashboardPage() {
@@ -35,6 +36,27 @@ export default function DashboardPage() {
   const recognitionRef = useRef<any>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const { toast } = useToast();
+
+  useEffect(() => {
+    // Load chat history from localStorage on component mount
+    try {
+      const savedMessages = localStorage.getItem('chatHistory');
+      if (savedMessages) {
+        setMessages(JSON.parse(savedMessages));
+      }
+    } catch (error) {
+      console.error("Failed to load chat history from localStorage", error);
+    }
+  }, []);
+
+  useEffect(() => {
+    // Save chat history to localStorage whenever messages change
+    try {
+      localStorage.setItem('chatHistory', JSON.stringify(messages));
+    } catch (error) {
+      console.error("Failed to save chat history to localStorage", error);
+    }
+  }, [messages]);
 
   useEffect(() => {
     // @ts-ignore
@@ -82,14 +104,14 @@ export default function DashboardPage() {
   const submitQuery = async (query: string) => {
     if (!query.trim()) return;
 
-    const userMessage: Message = { role: "user", content: query };
+    const userMessage: Message = { role: "user", content: query, timestamp: new Date().toISOString() };
     setMessages((prev) => [...prev, userMessage]);
     setInput("");
     setIsLoading(true);
 
     try {
       const response = await agriChat({ query });
-      const botMessage: Message = { role: "bot", content: response.reply };
+      const botMessage: Message = { role: "bot", content: response.reply, timestamp: new Date().toISOString() };
 
       if (!isAudioMuted) {
           const audioResponse = await textToSpeech(response.reply);
@@ -103,6 +125,7 @@ export default function DashboardPage() {
       const errorMessage: Message = {
         role: "bot",
         content: "Sorry, I'm having trouble connecting. Please try again later.",
+        timestamp: new Date().toISOString()
       };
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
