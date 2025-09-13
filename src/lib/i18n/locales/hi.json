@@ -1,0 +1,21 @@
+{
+    "dashboard": "डैशबोर्ड",
+    "diseasePrediction": "रोग की भविष्यवाणी",
+    "personalizedAdvice": "व्यक्तिगत सलाह",
+    "agriChatbot": "कृषि-चैटबॉट",
+    "communityForum": "सामुदायिक मंच",
+    "history": "इतिहास",
+    "agriChatbotTitle": "कृषि-चैटबॉट",
+    "agriChatbotDescription": "सभी खेती संबंधी प्रश्नों के लिए आपका AI सहायक। अपनी पसंदीदा भाषा में मुझसे कुछ भी पूछें।",
+    "welcomeToAgriChatbot": "कृषि-चैटबॉट में आपका स्वागत है!",
+    "chatbotWelcomeMessage": "बात करने के लिए माइक पर क्लिक करें या अपना प्रश्न नीचे टाइप करें।",
+    "inputPlaceholder": "फसल चक्र, कीट नियंत्रण, आदि के बारे में पूछें।",
+    "startRecording": "रिकॉर्डिंग शुरू करें",
+    "stopRecording": "रिकॉर्डिंग बंद करें",
+    "muteAudio": "ऑडियो म्यूट करें",
+    "unmuteAudio": "ऑडियो अनम्यूट करें",
+    "send": "भेजें",
+    "voiceError": "आवाज त्रुटि",
+    "couldNotUnderstandAudio": "ऑडियो समझ नहीं आया। कृपया पुनः प्रयास करें।",
+    "chatbotError": "क्षमा करें, मुझे कनेक्ट करने में समस्या आ रही है। कृपया बाद में पुनः प्रयास करें।"
+}

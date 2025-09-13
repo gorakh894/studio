@@ -1,3 +1,4 @@
+"use client";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -6,8 +7,11 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { Globe } from "lucide-react";
+import { useLanguage } from "@/hooks/use-language";
 
 export function LanguageSwitcher() {
+  const { setLanguage } = useLanguage();
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -17,10 +21,10 @@ export function LanguageSwitcher() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem>English</DropdownMenuItem>
-        <DropdownMenuItem>Marathi</DropdownMenuItem>
-        <DropdownMenuItem>Hindi</DropdownMenuItem>
-        <DropdownMenuItem>Tamil</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setLanguage('en')}>English</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setLanguage('mr')}>Marathi</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setLanguage('hi')}>Hindi</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setLanguage('ta')}>Tamil</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

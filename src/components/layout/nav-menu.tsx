@@ -12,39 +12,41 @@ import {
   User,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/hooks/use-language";
 
 export function NavMenu() {
   const pathname = usePathname();
+  const { t } = useLanguage();
 
   const menuItems = [
     {
       href: "/",
-      label: "Dashboard",
+      label: t('dashboard'),
       icon: LayoutDashboard,
     },
     {
       href: "/disease-prediction",
-      label: "Disease Prediction",
+      label: t('diseasePrediction'),
       icon: ScanLine,
     },
     {
       href: "/personalized-advice",
-      label: "Personalized Advice",
+      label: t('personalizedAdvice'),
       icon: Bot,
     },
      {
       href: "/chatbot",
-      label: "Agri-Chatbot",
+      label: t('agriChatbot'),
       icon: MessageCircle,
     },
     {
       href: "/community",
-      label: "Community Forum",
+      label: t('communityForum'),
       icon: MessageSquare,
     },
     {
         href: "/history",
-        label: "History",
+        label: t('history'),
         icon: History,
     }
   ];

@@ -1,0 +1,21 @@
+{
+    "dashboard": "Dashboard",
+    "diseasePrediction": "Disease Prediction",
+    "personalizedAdvice": "Personalized Advice",
+    "agriChatbot": "Agri-Chatbot",
+    "communityForum": "Community Forum",
+    "history": "History",
+    "agriChatbotTitle": "Agri-Chatbot",
+    "agriChatbotDescription": "Your AI assistant for all farming questions. Ask me anything in your preferred language.",
+    "welcomeToAgriChatbot": "Welcome to Agri-Chatbot!",
+    "chatbotWelcomeMessage": "Click the mic to talk or type your question below.",
+    "inputPlaceholder": "Ask about crop rotation, pest control, etc.",
+    "startRecording": "Start recording",
+    "stopRecording": "Stop recording",
+    "muteAudio": "Mute audio",
+    "unmuteAudio": "Unmute audio",
+    "send": "Send",
+    "voiceError": "Voice Error",
+    "couldNotUnderstandAudio": "Could not understand audio. Please try again.",
+    "chatbotError": "Sorry, I'm having trouble connecting. Please try again later."
+}

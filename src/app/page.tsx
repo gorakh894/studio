@@ -18,6 +18,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/hooks/use-language";
 
 interface Message {
   role: "user" | "bot";
@@ -27,6 +28,7 @@ interface Message {
 }
 
 export default function DashboardPage() {
+  const { t, language } = useLanguage();
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -65,7 +67,7 @@ export default function DashboardPage() {
       recognitionRef.current = new SpeechRecognition();
       recognitionRef.current.continuous = false;
       recognitionRef.current.interimResults = false;
-      recognitionRef.current.lang = 'en-US';
+      recognitionRef.current.lang = language;
 
       recognitionRef.current.onstart = () => {
         setIsRecording(true);
@@ -85,13 +87,13 @@ export default function DashboardPage() {
         console.error("Speech recognition error", event.error);
         toast({
           variant: "destructive",
-          title: "Voice Error",
-          description: `Could not understand audio. Please try again. Error: ${event.error}`,
+          title: t('voiceError'),
+          description: `${t('couldNotUnderstandAudio')} Error: ${event.error}`,
         });
         setIsRecording(false);
       };
     }
-  }, [toast]);
+  }, [toast, t, language]);
   
   const handleVoiceRecording = () => {
     if (isRecording) {
@@ -124,7 +126,7 @@ export default function DashboardPage() {
       console.error("Failed to get response from AI:", error);
       const errorMessage: Message = {
         role: "bot",
-        content: "Sorry, I'm having trouble connecting. Please try again later.",
+        content: t('chatbotError'),
         timestamp: new Date().toISOString()
       };
       setMessages((prev) => [...prev, errorMessage]);
@@ -171,10 +173,10 @@ export default function DashboardPage() {
     <div className="container mx-auto p-0 h-[calc(100vh-120px)] flex flex-col">
        <div className="mb-6 bg-white/80 dark:bg-black/80 p-4 rounded-lg">
         <h1 className="text-3xl font-bold tracking-tight font-headline">
-          Agri-Chatbot
+          {t('agriChatbotTitle')}
         </h1>
         <p className="text-muted-foreground">
-          Your AI assistant for all farming questions. Ask me anything in your preferred language.
+          {t('agriChatbotDescription')}
         </p>
       </div>
 
@@ -186,8 +188,8 @@ export default function DashboardPage() {
                 <div className="flex justify-center items-center h-full">
                   <div className="text-center text-muted-foreground">
                     <Bot className="h-12 w-12 mx-auto mb-4" />
-                    <p>Welcome to Agri-Chatbot!</p>
-                    <p>Click the mic to talk or type your question below.</p>
+                    <p>{t('welcomeToAgriChatbot')}</p>
+                    <p>{t('chatbotWelcomeMessage')}</p>
                   </div>
                 </div>
               )}
@@ -242,7 +244,7 @@ export default function DashboardPage() {
             <Input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about crop rotation, pest control, etc."
+              placeholder={t('inputPlaceholder')}
               className="flex-1"
               disabled={isLoading}
             />
@@ -254,7 +256,7 @@ export default function DashboardPage() {
                 disabled={!recognitionRef.current || isLoading}
               >
                 {isRecording ? <MicOff /> : <Mic />}
-                <span className="sr-only">{isRecording ? 'Stop recording' : 'Start recording'}</span>
+                <span className="sr-only">{isRecording ? t('stopRecording') : t('startRecording')}</span>
             </Button>
             <Button
                 type="button"
@@ -263,11 +265,11 @@ export default function DashboardPage() {
                 variant="outline"
               >
                 {isAudioMuted ? <VolumeX /> : <Volume2 />}
-                <span className="sr-only">{isAudioMuted ? 'Unmute audio' : 'Mute audio'}</span>
+                <span className="sr-only">{isAudioMuted ? t('unmuteAudio') : t('muteAudio')}</span>
             </Button>
             <Button type="submit" size="icon" disabled={isLoading || !input.trim()}>
               <Send className="h-4 w-4" />
-              <span className="sr-only">Send</span>
+              <span className="sr-only">{t('send')}</span>
             </Button>
           </form>
         </CardFooter>

@@ -13,6 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { PanelLeft } from "lucide-react";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { LanguageProvider } from "@/hooks/use-language";
 
 
 export const metadata: Metadata = {
@@ -44,6 +45,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
+        <LanguageProvider>
         <div className="flex min-h-screen w-full flex-col">
           <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-primary text-primary-foreground px-4 md:px-6 z-50">
             <div className="flex items-center gap-6">
@@ -93,6 +95,7 @@ export default function RootLayout({
           </main>
         </div>
         <Toaster />
+        </LanguageProvider>
       </body>
     </html>
   );
