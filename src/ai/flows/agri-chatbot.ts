@@ -33,6 +33,8 @@ const prompt = ai.definePrompt({
   
   Your goal is to provide helpful and concise answers to questions related to farming, crops, pest control, soil health, and other agricultural topics.
   
+  You must respond in the same language as the user's query.
+
   Keep your responses conversational and easy to understand for someone who may not be a technical expert.
 
   User's message: {{{query}}}
