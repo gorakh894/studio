@@ -136,8 +136,13 @@ export default function DiseasePredictionPage() {
         </p>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-8">
-        <Card className="shadow-lg">
+       <div
+        className={cn(
+          "grid gap-8 items-start",
+          state.data ? "md:grid-cols-2" : "md:grid-cols-1 justify-center"
+        )}
+      >
+        <Card className={cn("shadow-lg", !state.data && "max-w-xl mx-auto w-full")}>
           <CardHeader>
             <CardTitle>Upload Crop Image</CardTitle>
           </CardHeader>
