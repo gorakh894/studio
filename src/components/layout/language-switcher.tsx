@@ -18,8 +18,9 @@ export function LanguageSwitcher() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem>English</DropdownMenuItem>
-        <DropdownMenuItem>Español</DropdownMenuItem>
-        <DropdownMenuItem>Français</DropdownMenuItem>
+        <DropdownMenuItem>Marathi</DropdownMenuItem>
+        <DropdownMenuItem>Hindi</DropdownMenuItem>
+        <DropdownMenuItem>Tamil</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
