@@ -5,6 +5,12 @@
       "description": "Avatar for the main user in the navigation bar.",
       "imageUrl": "https://picsum.photos/seed/farmer/100/100",
       "imageHint": "farmer portrait"
+    },
+    {
+      "id": "user-profile",
+      "description": "Profile picture on the user profile page.",
+      "imageUrl": "https://picsum.photos/seed/farmer-profile/200/200",
+      "imageHint": "farmer smiling"
     }
   ]
 }

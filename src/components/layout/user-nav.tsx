@@ -11,6 +11,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { CreditCard, LogOut, Settings, User } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import Link from "next/link";
 
 export function UserNav() {
   const userImage = PlaceHolderImages.find(p => p.id === 'user-avatar');
@@ -36,10 +37,12 @@ export function UserNav() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuItem>
-            <User />
-            Profile
-          </DropdownMenuItem>
+          <Link href="/profile">
+            <DropdownMenuItem>
+              <User />
+              Profile
+            </DropdownMenuItem>
+          </Link>
           <DropdownMenuItem>
             <CreditCard />
             Billing
