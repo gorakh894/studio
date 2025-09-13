@@ -24,8 +24,13 @@ export default function CommunityPostPage({
   }
 
   return (
+    <div
+      className="bg-cover bg-center bg-no-repeat p-8 rounded-lg"
+      style={{ backgroundImage: "url('https://picsum.photos/seed/community-post-bg/1200/800')" }}
+      data-ai-hint="farming community"
+    >
     <div className="container mx-auto max-w-4xl p-0">
-      <Card>
+      <Card className="bg-white/90 dark:bg-black/90">
         <CardHeader>
           <CardTitle className="text-3xl font-bold font-headline">
             {post.title}
@@ -54,7 +59,7 @@ export default function CommunityPostPage({
         </CardContent>
       </Card>
 
-      <div className="mt-8">
+      <div className="mt-8 bg-white/80 dark:bg-black/80 p-6 rounded-lg">
         <h2 className="text-2xl font-bold mb-4 font-headline">Comments ({post.comments.length})</h2>
         <div className="space-y-6">
           {post.comments.map((comment, index) => (
@@ -78,6 +83,7 @@ export default function CommunityPostPage({
           ))}
         </div>
       </div>
+    </div>
     </div>
   );
 }

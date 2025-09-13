@@ -60,8 +60,13 @@ export default function PersonalizedAdvicePage() {
   }, [state.error, toast]);
 
   return (
+     <div
+      className="bg-cover bg-center bg-no-repeat p-8 rounded-lg"
+      style={{ backgroundImage: "url('https://picsum.photos/seed/advice-bg/1200/800')" }}
+      data-ai-hint="farmer tractor"
+    >
     <div className="container mx-auto p-0">
-      <div className="mb-6">
+      <div className="mb-6 bg-white/80 dark:bg-black/80 p-4 rounded-lg">
         <h1 className="text-3xl font-bold tracking-tight font-headline">
           Personalized Advisory
         </h1>
@@ -76,7 +81,7 @@ export default function PersonalizedAdvicePage() {
           state.data ? "md:grid-cols-2" : "md:grid-cols-1 justify-center"
         )}
       >
-         <Card className={cn("shadow-lg", !state.data && "max-w-xl mx-auto w-full")}>
+         <Card className={cn("shadow-lg bg-white/90 dark:bg-black/90", !state.data && "max-w-xl mx-auto w-full")}>
           <CardHeader>
             <CardTitle>Your Farming Details</CardTitle>
           </CardHeader>
@@ -118,7 +123,7 @@ export default function PersonalizedAdvicePage() {
         </Card>
 
         {state.data && (
-          <Card className="shadow-lg sticky top-24">
+          <Card className="shadow-lg sticky top-24 bg-white/90 dark:bg-black/90">
             <CardHeader>
                <div className="flex justify-between items-start">
                 <div>
@@ -144,6 +149,7 @@ export default function PersonalizedAdvicePage() {
           </Card>
         )}
       </div>
+    </div>
     </div>
   );
 }

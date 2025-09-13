@@ -163,8 +163,13 @@ export default function DashboardPage() {
   }, [messages]);
 
   return (
+    <div
+      className="bg-cover bg-center bg-no-repeat p-8 rounded-lg"
+      style={{ backgroundImage: "url('https://picsum.photos/seed/dashboard-bg/1200/800')" }}
+      data-ai-hint="lush farmland"
+    >
     <div className="container mx-auto p-0 h-[calc(100vh-120px)] flex flex-col">
-       <div className="mb-6">
+       <div className="mb-6 bg-white/80 dark:bg-black/80 p-4 rounded-lg">
         <h1 className="text-3xl font-bold tracking-tight font-headline">
           Agri-Chatbot
         </h1>
@@ -173,7 +178,7 @@ export default function DashboardPage() {
         </p>
       </div>
 
-      <Card className="flex-1 flex flex-col shadow-lg">
+      <Card className="flex-1 flex flex-col shadow-lg bg-white/90 dark:bg-black/90">
         <CardContent className="flex-1 p-0 flex flex-col">
            <ScrollArea className="flex-1 p-6" ref={scrollAreaRef}>
             <div className="space-y-6">
@@ -267,6 +272,7 @@ export default function DashboardPage() {
           </form>
         </CardFooter>
       </Card>
+    </div>
     </div>
   );
 }

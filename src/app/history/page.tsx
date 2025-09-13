@@ -63,8 +63,13 @@ export default function HistoryPage() {
   }
 
   return (
+    <div
+      className="bg-cover bg-center bg-no-repeat p-8 rounded-lg"
+      style={{ backgroundImage: "url('https://picsum.photos/seed/history-bg/1200/800')" }}
+      data-ai-hint="old barn"
+    >
     <div className="container mx-auto p-0">
-      <div className="mb-6 flex justify-between items-center">
+       <div className="mb-6 flex justify-between items-center bg-white/80 dark:bg-black/80 p-4 rounded-lg">
         <div>
             <h1 className="text-3xl font-bold tracking-tight font-headline">
             Chat History
@@ -95,7 +100,7 @@ export default function HistoryPage() {
         </AlertDialog>
       </div>
 
-      <Card className="shadow-lg h-[calc(100vh-200px)] flex flex-col">
+      <Card className="shadow-lg h-[calc(100vh-200px)] flex flex-col bg-white/90 dark:bg-black/90">
         <CardContent className="flex-1 p-0">
           <ScrollArea className="h-full p-6">
             <div className="space-y-6">
@@ -149,6 +154,7 @@ export default function HistoryPage() {
           </ScrollArea>
         </CardContent>
       </Card>
+    </div>
     </div>
   );
 }

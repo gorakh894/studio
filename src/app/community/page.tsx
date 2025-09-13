@@ -15,8 +15,13 @@ import { MessageSquare } from "lucide-react";
 
 export default function CommunityPage() {
   return (
+     <div
+      className="bg-cover bg-center bg-no-repeat p-8 rounded-lg"
+      style={{ backgroundImage: "url('https://picsum.photos/seed/community-bg/1200/800')" }}
+      data-ai-hint="group of farmers"
+    >
     <div className="container mx-auto p-0">
-      <div className="mb-6">
+      <div className="mb-6 bg-white/80 dark:bg-black/80 p-4 rounded-lg">
         <h1 className="text-3xl font-bold tracking-tight font-headline">
           Community Forum
         </h1>
@@ -28,7 +33,7 @@ export default function CommunityPage() {
       <div className="grid gap-6">
         {forumPosts.map((post) => (
           <Link href={`/community/${post.id}`} key={post.id} className="block">
-            <Card className="hover:border-primary/50 hover:shadow-md transition-all">
+            <Card className="hover:border-primary/50 hover:shadow-md transition-all bg-white/90 dark:bg-black/90">
               <CardHeader>
                 <div className="flex items-center gap-4">
                   <Avatar>
@@ -67,6 +72,7 @@ export default function CommunityPage() {
           </Link>
         ))}
       </div>
+    </div>
     </div>
   );
 }

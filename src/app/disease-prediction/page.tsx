@@ -125,8 +125,13 @@ export default function DiseasePredictionPage() {
 
 
   return (
+     <div
+      className="bg-cover bg-center bg-no-repeat p-8 rounded-lg"
+      style={{ backgroundImage: "url('https://picsum.photos/seed/disease-bg/1200/800')" }}
+      data-ai-hint="close up plant leaf"
+    >
     <div className="container mx-auto p-0">
-      <div className="mb-6">
+      <div className="mb-6 bg-white/80 dark:bg-black/80 p-4 rounded-lg">
         <h1 className="text-3xl font-bold tracking-tight font-headline">
           AI Crop Disease Prediction
         </h1>
@@ -142,7 +147,7 @@ export default function DiseasePredictionPage() {
           state.data ? "md:grid-cols-2" : "md:grid-cols-1 justify-center"
         )}
       >
-        <Card className={cn("shadow-lg", !state.data && "max-w-xl mx-auto w-full")}>
+        <Card className={cn("shadow-lg bg-white/90 dark:bg-black/90", !state.data && "max-w-xl mx-auto w-full")}>
           <CardHeader>
             <CardTitle>Upload Crop Image</CardTitle>
           </CardHeader>
@@ -204,7 +209,7 @@ export default function DiseasePredictionPage() {
         </Card>
 
         {state.data && (
-          <Card className="shadow-lg">
+          <Card className="shadow-lg bg-white/90 dark:bg-black/90">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 font-headline">
                 <Bot className="h-6 w-6 text-primary" />
@@ -248,6 +253,7 @@ export default function DiseasePredictionPage() {
           </Card>
         )}
       </div>
+    </div>
     </div>
   );
 }
