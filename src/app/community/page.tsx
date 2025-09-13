@@ -1,0 +1,72 @@
+import Link from "next/link";
+import Image from "next/image";
+import { forumPosts } from "@/lib/data";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { MessageSquare } from "lucide-react";
+
+export default function CommunityPage() {
+  return (
+    <div className="container mx-auto p-0">
+      <div className="mb-6">
+        <h1 className="text-3xl font-bold tracking-tight font-headline">
+          Community Forum
+        </h1>
+        <p className="text-muted-foreground">
+          Ask questions, share advice, and connect with fellow farmers.
+        </p>
+      </div>
+
+      <div className="grid gap-6">
+        {forumPosts.map((post) => (
+          <Link href={`/community/${post.id}`} key={post.id} className="block">
+            <Card className="hover:border-primary/50 hover:shadow-md transition-all">
+              <CardHeader>
+                <div className="flex items-center gap-4">
+                  <Avatar>
+                    <AvatarImage src={post.avatar} data-ai-hint="person face" />
+                    <AvatarFallback>
+                      {post.author.charAt(0)}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <CardTitle className="text-xl font-headline">{post.title}</CardTitle>
+                    <CardDescription>
+                      By {post.author} &middot; {post.date}
+                    </CardDescription>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground line-clamp-2">
+                  {post.content}
+                </p>
+              </CardContent>
+              <CardFooter className="flex justify-between items-center">
+                <div className="flex gap-2">
+                  {post.tags.map((tag) => (
+                    <Badge key={tag} variant="secondary">
+                      {tag}
+                    </Badge>
+                  ))}
+                </div>
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <MessageSquare className="w-4 h-4" />
+                  <span>{post.comments.length} comments</span>
+                </div>
+              </CardFooter>
+            </Card>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
