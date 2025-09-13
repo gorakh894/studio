@@ -8,6 +8,7 @@ import {
   Bot,
   MessageSquare,
   MessageCircle,
+  User,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -43,6 +44,7 @@ export function NavMenu() {
     {
         href: "/profile",
         label: "Profile",
+        icon: User,
     }
   ];
 
@@ -52,10 +54,11 @@ export function NavMenu() {
          <Link
           key={item.href}
           href={item.href}
-          className={cn("transition-colors hover:text-foreground",
+          className={cn("transition-colors hover:text-foreground flex items-center gap-2",
              pathname === item.href ? "text-foreground" : "text-muted-foreground"
           )}
         >
+          {item.icon && <item.icon className="h-4 w-4" />}
           {item.label}
         </Link>
       ))}
