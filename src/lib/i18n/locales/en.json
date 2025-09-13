@@ -1,3 +1,4 @@
+
 {
     "dashboard": "Dashboard",
     "diseasePrediction": "Disease Prediction",
@@ -17,5 +18,18 @@
     "send": "Send",
     "voiceError": "Voice Error",
     "couldNotUnderstandAudio": "Could not understand audio. Please try again.",
-    "chatbotError": "Sorry, I'm having trouble connecting. Please try again later."
+    "chatbotError": "Sorry, I'm having trouble connecting. Please try again later.",
+    "knowledgeBase": "Knowledge Base",
+    "knowledgeBaseDescription": "Search our curated database for expert agricultural information.",
+    "askQuestion": "Ask a question",
+    "askQuestionDescription": "Enter your question below to get a summary from our knowledge base.",
+    "knowledgeBasePlaceholder": "e.g., What are the best organic treatments for potato blight?",
+    "searchKnowledgeBase": "Search",
+    "searching": "Searching...",
+    "summaryFromAI": "Summary from AI",
+    "summaryFromAIDescription": "Here is a summary of the relevant information.",
+    "copySummary": "Copy summary",
+    "copiedToClipboard": "Copied to clipboard!",
+    "summaryCopied": "The AI summary has been copied.",
+    "errorOccurred": "An error occurred"
 }

@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -9,7 +10,7 @@ import {
   MessageSquare,
   MessageCircle,
   History,
-  User,
+  BookOpen,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/hooks/use-language";
@@ -38,6 +39,11 @@ export function NavMenu() {
       href: "/chatbot",
       label: t('agriChatbot'),
       icon: MessageCircle,
+    },
+    {
+      href: "/knowledge-base",
+      label: t('knowledgeBase'),
+      icon: BookOpen,
     },
     {
       href: "/community",

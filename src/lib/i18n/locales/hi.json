@@ -1,3 +1,4 @@
+
 {
     "dashboard": "डैशबोर्ड",
     "diseasePrediction": "रोग की भविष्यवाणी",
@@ -17,5 +18,18 @@
     "send": "भेजें",
     "voiceError": "आवाज त्रुटि",
     "couldNotUnderstandAudio": "ऑडियो समझ नहीं आया। कृपया पुनः प्रयास करें।",
-    "chatbotError": "क्षमा करें, मुझे कनेक्ट करने में समस्या आ रही है। कृपया बाद में पुनः प्रयास करें।"
+    "chatbotError": "क्षमा करें, मुझे कनेक्ट करने में समस्या आ रही है। कृपया बाद में पुनः प्रयास करें।",
+    "knowledgeBase": "ज्ञान आधार",
+    "knowledgeBaseDescription": "विशेषज्ञ कृषि जानकारी के लिए हमारे क्यूरेटेड डेटाबेस में खोजें।",
+    "askQuestion": "एक प्रश्न पूछें",
+    "askQuestionDescription": "हमारे ज्ञान आधार से सारांश प्राप्त करने के लिए नीचे अपना प्रश्न दर्ज करें।",
+    "knowledgeBasePlaceholder": "जैसे, आलू के झुलसा रोग के लिए सबसे अच्छे जैविक उपचार क्या हैं?",
+    "searchKnowledgeBase": "खोजें",
+    "searching": "खोज रहा है...",
+    "summaryFromAI": "AI से सारांश",
+    "summaryFromAIDescription": "यहाँ प्रासंगिक जानकारी का सारांश है।",
+    "copySummary": "सारांश कॉपी करें",
+    "copiedToClipboard": "क्लिपबोर्ड पर कॉपी किया गया!",
+    "summaryCopied": "AI सारांश कॉपी कर लिया गया है।",
+    "errorOccurred": "एक त्रुटि हुई"
 }

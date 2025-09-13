@@ -1,3 +1,4 @@
+
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,9 +10,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { CreditCard, LogOut, Settings, User } from "lucide-react";
+import { CreditCard, LogOut, Settings } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import Link from "next/link";
 
 export function UserNav() {
   const userImage = PlaceHolderImages.find(p => p.id === 'user-avatar');
