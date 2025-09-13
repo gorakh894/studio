@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Bot, User, Send, Loader2 } from "lucide-react";
+import { Bot, User, Send, Loader2, Mic, MicOff, Volume2, VolumeX } from "lucide-react";
 import { agriChat } from "@/ai/flows/agri-chatbot";
+import { textToSpeech } from "@/ai/flows/text-to-speech";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -16,31 +17,87 @@ import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
+import { useToast } from "@/hooks/use-toast";
 
 interface Message {
   role: "user" | "bot";
   content: string;
+  audioDataUri?: string;
 }
 
 export default function DashboardPage() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [isRecording, setIsRecording] = useState(false);
+  const [isAudioMuted, setIsAudioMuted] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const recognitionRef = useRef<any>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const { toast } = useToast();
 
-  const handleSendMessage = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!input.trim()) return;
+  useEffect(() => {
+    // @ts-ignore
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      recognitionRef.current = new SpeechRecognition();
+      recognitionRef.current.continuous = false;
+      recognitionRef.current.interimResults = false;
+      recognitionRef.current.lang = 'en-US';
 
-    const userMessage: Message = { role: "user", content: input };
+      recognitionRef.current.onstart = () => {
+        setIsRecording(true);
+      };
+
+      recognitionRef.current.onend = () => {
+        setIsRecording(false);
+      };
+
+      recognitionRef.current.onresult = (event: any) => {
+        const transcript = event.results[0][0].transcript;
+        setInput(transcript);
+        submitQuery(transcript);
+      };
+
+      recognitionRef.current.onerror = (event: any) => {
+        console.error("Speech recognition error", event.error);
+        toast({
+          variant: "destructive",
+          title: "Voice Error",
+          description: `Could not understand audio. Please try again. Error: ${event.error}`,
+        });
+        setIsRecording(false);
+      };
+    }
+  }, [toast]);
+  
+  const handleVoiceRecording = () => {
+    if (isRecording) {
+      recognitionRef.current?.stop();
+    } else {
+      recognitionRef.current?.start();
+    }
+  };
+
+  const submitQuery = async (query: string) => {
+    if (!query.trim()) return;
+
+    const userMessage: Message = { role: "user", content: query };
     setMessages((prev) => [...prev, userMessage]);
     setInput("");
     setIsLoading(true);
 
     try {
-      const response = await agriChat({ query: input });
+      const response = await agriChat({ query });
       const botMessage: Message = { role: "bot", content: response.reply };
+
+      if (!isAudioMuted) {
+          const audioResponse = await textToSpeech(response.reply);
+          botMessage.audioDataUri = audioResponse.audioDataUri;
+      }
+      
       setMessages((prev) => [...prev, botMessage]);
+
     } catch (error) {
       console.error("Failed to get response from AI:", error);
       const errorMessage: Message = {
@@ -51,15 +108,35 @@ export default function DashboardPage() {
     } finally {
       setIsLoading(false);
     }
+  }
+
+  const handleSendMessage = async (e: React.FormEvent) => {
+    e.preventDefault();
+    submitQuery(input);
   };
   
-    useEffect(() => {
+  useEffect(() => {
     if (scrollAreaRef.current) {
       scrollAreaRef.current.scrollTo({
         top: scrollAreaRef.current.scrollHeight,
         behavior: 'smooth'
       });
     }
+
+    const lastMessage = messages[messages.length - 1];
+    if (lastMessage?.role === 'bot' && lastMessage.audioDataUri) {
+      const audio = new Audio(lastMessage.audioDataUri);
+      audioRef.current = audio;
+      audio.play();
+    }
+
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
+    };
+
   }, [messages]);
 
   return (
@@ -82,7 +159,7 @@ export default function DashboardPage() {
                   <div className="text-center text-muted-foreground">
                     <Bot className="h-12 w-12 mx-auto mb-4" />
                     <p>Welcome to Agri-Chatbot!</p>
-                    <p>Ask me about crop rotation, pest control, or soil health.</p>
+                    <p>Click the mic to talk or type your question below.</p>
                   </div>
                 </div>
               )}
@@ -141,6 +218,25 @@ export default function DashboardPage() {
               className="flex-1"
               disabled={isLoading}
             />
+             <Button
+                type="button"
+                size="icon"
+                onClick={handleVoiceRecording}
+                variant={isRecording ? 'destructive' : 'outline'}
+                disabled={!recognitionRef.current || isLoading}
+              >
+                {isRecording ? <MicOff /> : <Mic />}
+                <span className="sr-only">{isRecording ? 'Stop recording' : 'Start recording'}</span>
+            </Button>
+            <Button
+                type="button"
+                size="icon"
+                onClick={() => setIsAudioMuted(prev => !prev)}
+                variant="outline"
+              >
+                {isAudioMuted ? <VolumeX /> : <Volume2 />}
+                <span className="sr-only">{isAudioMuted ? 'Unmute audio' : 'Mute audio'}</span>
+            </Button>
             <Button type="submit" size="icon" disabled={isLoading || !input.trim()}>
               <Send className="h-4 w-4" />
               <span className="sr-only">Send</span>
