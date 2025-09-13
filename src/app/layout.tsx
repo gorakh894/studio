@@ -77,7 +77,7 @@ export default function RootLayout({
                     className="flex items-center gap-2 text-lg font-semibold"
                   >
                     <Leaf className="h-6 w-6 text-primary" />
-                     <span className="sr-only">AgriAssist AI</span>
+                     <span className="">AgriAssist AI</span>
                   </Link>
                   <NavMenu />
                 </nav>

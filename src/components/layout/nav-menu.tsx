@@ -54,11 +54,11 @@ export function NavMenu() {
          <Link
           key={item.href}
           href={item.href}
-          className={cn("transition-colors hover:text-foreground flex items-center gap-2",
+          className={cn("transition-colors hover:text-foreground flex items-center gap-3",
              pathname === item.href ? "text-foreground" : "text-muted-foreground"
           )}
         >
-          {item.icon && <item.icon className="h-4 w-4" />}
+          {item.icon && <item.icon className="h-5 w-5" />}
           {item.label}
         </Link>
       ))}
