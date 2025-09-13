@@ -31,5 +31,12 @@
     "copySummary": "सारांश कॉपी करें",
     "copiedToClipboard": "क्लिपबोर्ड पर कॉपी किया गया!",
     "summaryCopied": "AI सारांश कॉपी कर लिया गया है।",
-    "errorOccurred": "एक त्रुटि हुई"
+    "errorOccurred": "एक त्रुटि हुई",
+    "signIn": "साइन इन करें",
+    "signInDescription": "अपने खाते में लॉगिन करने के लिए नीचे अपना ईमेल दर्ज करें।",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "forgotPassword": "अपना पासवर्ड भूल गए?",
+    "dontHaveAccount": "खाता नहीं है?",
+    "signUp": "साइन अप करें"
 }

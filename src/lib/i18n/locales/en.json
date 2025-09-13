@@ -31,5 +31,12 @@
     "copySummary": "Copy summary",
     "copiedToClipboard": "Copied to clipboard!",
     "summaryCopied": "The AI summary has been copied.",
-    "errorOccurred": "An error occurred"
+    "errorOccurred": "An error occurred",
+    "signIn": "Sign In",
+    "signInDescription": "Enter your email below to login to your account.",
+    "email": "Email",
+    "password": "Password",
+    "forgotPassword": "Forgot your password?",
+    "dontHaveAccount": "Don't have an account?",
+    "signUp": "Sign up"
 }
