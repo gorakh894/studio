@@ -38,5 +38,10 @@
     "password": "Password",
     "forgotPassword": "Forgot your password?",
     "dontHaveAccount": "Don't have an account?",
-    "signUp": "Sign up"
+    "signUp": "Sign up",
+    "signUpDescription": "Enter your information to create an account.",
+    "fullName": "Full Name",
+    "confirmPassword": "Confirm Password",
+    "createAccount": "Create an account",
+    "alreadyHaveAccount": "Already have an account?"
 }

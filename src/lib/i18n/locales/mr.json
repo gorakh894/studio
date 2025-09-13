@@ -38,5 +38,10 @@
     "password": "पासवर्ड",
     "forgotPassword": "तुम्ही तुमचा पासवर्ड विसरलात का?",
     "dontHaveAccount": "खाते नाही?",
-    "signUp": "साइन अप करा"
+    "signUp": "साइन अप करा",
+    "signUpDescription": "खाते तयार करण्यासाठी तुमची माहिती प्रविष्ट करा.",
+    "fullName": "पूर्ण नाव",
+    "confirmPassword": "पासवर्डची पुष्टी करा",
+    "createAccount": "एक खाते तयार करा",
+    "alreadyHaveAccount": "आधीपासूनच एक खाते आहे?"
 }

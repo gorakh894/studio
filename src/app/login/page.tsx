@@ -61,7 +61,7 @@ export default function LoginPage() {
           </div>
           <div className="mt-4 text-center text-sm">
             {t('dontHaveAccount')}{" "}
-            <Link href="#" className="underline">
+            <Link href="/signup" className="underline">
               {t('signUp')}
             </Link>
           </div>
