@@ -9,6 +9,7 @@ import {
   MessageSquare,
   MessageCircle,
   History,
+  User,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -54,12 +55,12 @@ export function NavMenu() {
          <Link
           key={item.href}
           href={item.href}
-          className={cn("transition-colors hover:text-foreground flex items-center gap-3",
-             pathname === item.href ? "text-foreground" : "text-muted-foreground"
+          className={cn("transition-colors flex items-center gap-2",
+             pathname === item.href ? "text-primary-foreground font-semibold" : "text-primary-foreground/80 hover:text-primary-foreground"
           )}
         >
-          {item.icon && <item.icon className="h-6 w-6" />}
-          {item.label}
+          {item.icon && <item.icon className="h-5 w-5" />}
+          <span className="text-sm">{item.label}</span>
         </Link>
       ))}
     </>

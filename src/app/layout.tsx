@@ -45,13 +45,13 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <div className="flex min-h-screen w-full flex-col">
-          <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-background px-4 md:px-6 z-50">
+          <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-primary text-primary-foreground px-4 md:px-6 z-50">
             <div className="flex items-center gap-6">
               <Link
                 href="/"
                 className="flex items-center gap-2 text-lg font-semibold md:text-base"
               >
-                <Leaf className="h-6 w-6 text-primary" />
+                <Leaf className="h-6 w-6 text-primary-foreground" />
                 <span className="hidden lg:flex">AgriAssist AI</span>
                 <span className="sr-only">AgriAssist AI</span>
               </Link>
@@ -62,9 +62,9 @@ export default function RootLayout({
              <Sheet>
               <SheetTrigger asChild>
                 <Button
-                  variant="outline"
+                  variant="ghost"
                   size="icon"
-                  className="shrink-0 md:hidden"
+                  className="shrink-0 md:hidden hover:bg-primary/90"
                 >
                   <PanelLeft className="h-5 w-5" />
                   <span className="sr-only">Toggle navigation menu</span>
@@ -74,7 +74,7 @@ export default function RootLayout({
                 <nav className="grid gap-6 text-lg font-medium">
                   <Link
                     href="#"
-                    className="flex items-center gap-2 text-lg font-semibold"
+                    className="flex items-center gap-2 text-lg font-semibold text-primary"
                   >
                     <Leaf className="h-6 w-6 text-primary" />
                      <span className="">AgriAssist AI</span>
