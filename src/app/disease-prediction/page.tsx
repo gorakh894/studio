@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { useFormState, useFormStatus } from "react-dom";
 import Image from "next/image";
 import { predictCropDiseaseAction } from "@/lib/actions";
@@ -18,6 +18,7 @@ import { Label } from "@/components/ui/label";
 import { UploadCloud, X, Bot, Leaf, ShieldCheck, Zap } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
 const initialState = {
   data: null,
@@ -40,6 +41,8 @@ export default function DiseasePredictionPage() {
   );
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -49,12 +52,57 @@ export default function DiseasePredictionPage() {
     }
     const objectUrl = URL.createObjectURL(file);
     setPreview(objectUrl);
+
+    // Create a new FormData and set the file
+    if (inputRef.current) {
+        const dataTransfer = new DataTransfer();
+        dataTransfer.items.add(file);
+        inputRef.current.files = dataTransfer.files;
+    }
+
     return () => URL.revokeObjectURL(objectUrl);
   }, [file]);
 
-  const onFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       setFile(e.target.files[0]);
+    }
+  };
+
+  const handleDragEnter = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+  };
+
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+
+    const droppedFiles = e.dataTransfer.files;
+    if (droppedFiles && droppedFiles.length > 0) {
+      const droppedFile = droppedFiles[0];
+      if (droppedFile.type.startsWith("image/")) {
+        setFile(droppedFile);
+      } else {
+        toast({
+            variant: "destructive",
+            title: "Invalid file type",
+            description: "Please drop an image file.",
+        });
+      }
     }
   };
   
@@ -67,6 +115,13 @@ export default function DiseasePredictionPage() {
       });
     }
   }, [state.error, toast]);
+
+  const clearFile = () => {
+      setFile(null);
+      if(inputRef.current) {
+          inputRef.current.value = "";
+      }
+  }
 
 
   return (
@@ -88,20 +143,35 @@ export default function DiseasePredictionPage() {
           </CardHeader>
           <form action={formAction}>
             <CardContent className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="crop-image">Image File</Label>
-                <div className="relative">
-                  <Input
+              {!preview && (
+                 <div
+                  onDragEnter={handleDragEnter}
+                  onDragLeave={handleDragLeave}
+                  onDragOver={handleDragOver}
+                  onDrop={handleDrop}
+                  className={cn(
+                    "border-2 border-dashed border-muted-foreground/30 rounded-lg p-8 text-center cursor-pointer transition-colors",
+                    isDragging ? "bg-accent" : "bg-transparent"
+                  )}
+                  onClick={() => inputRef.current?.click()}
+                >
+                  <div className="flex flex-col items-center gap-2 text-muted-foreground">
+                    <UploadCloud className="h-10 w-10" />
+                    <p className="font-semibold">Drag & drop an image here</p>
+                    <p className="text-sm">or click to browse</p>
+                  </div>
+                </div>
+              )}
+               <Input
+                    ref={inputRef}
                     id="crop-image"
                     name="crop-image"
                     type="file"
                     accept="image/*"
-                    onChange={onFileChange}
+                    onChange={handleFileChange}
                     required
-                    className="p-2 border rounded-md h-auto"
-                  />
-                </div>
-              </div>
+                    className="hidden"
+                />
               {preview && (
                 <div className="relative mt-4">
                   <Image
@@ -115,11 +185,7 @@ export default function DiseasePredictionPage() {
                     variant="destructive"
                     size="icon"
                     className="absolute top-2 right-2 h-7 w-7"
-                    onClick={() => {
-                      setFile(null);
-                      const input = document.getElementById('crop-image') as HTMLInputElement;
-                      if(input) input.value = '';
-                    }}
+                    onClick={clearFile}
                   >
                     <X className="h-4 w-4" />
                   </Button>
