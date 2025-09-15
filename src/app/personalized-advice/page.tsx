@@ -1,7 +1,8 @@
 
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState, useEffect } from "react";
+import { useFormStatus } from "react-dom";
 import { Bot, User, ClipboardCopy } from "lucide-react";
 import { getPersonalizedAdvice } from "@/lib/actions";
 import { Button } from "@/components/ui/button";
@@ -16,7 +17,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/hooks/use-language";
 
@@ -36,7 +36,7 @@ function SubmitButton() {
 }
 
 export default function PersonalizedAdvicePage() {
-  const [state, formAction] = useFormState(
+  const [state, formAction] = useActionState(
     getPersonalizedAdvice,
     initialState
   );

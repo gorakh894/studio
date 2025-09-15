@@ -1,8 +1,8 @@
 
 "use client";
 
-import { useState, useMemo, useEffect, useRef } from "react";
-import { useFormState, useFormStatus } from "react-dom";
+import { useState, useMemo, useEffect, useRef, useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import Image from "next/image";
 import { predictCropDiseaseAction } from "@/lib/actions";
 import { Button } from "@/components/ui/button";
@@ -38,7 +38,7 @@ function SubmitButton() {
 }
 
 export default function DiseasePredictionPage() {
-  const [state, formAction] = useFormState(
+  const [state, formAction] = useActionState(
     predictCropDiseaseAction,
     initialState
   );

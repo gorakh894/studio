@@ -1,7 +1,8 @@
 
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState, useEffect } from "react";
+import { useFormStatus } from "react-dom";
 import { Bot, BookOpen, Search, ClipboardCopy } from "lucide-react";
 import { getKnowledgeBaseSummary } from "@/lib/actions";
 import { Button } from "@/components/ui/button";
@@ -15,7 +16,6 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { useEffect } from "react";
 import { useLanguage } from "@/hooks/use-language";
 import { cn } from "@/lib/utils";
 
@@ -40,7 +40,7 @@ function SubmitButton() {
 }
 
 export default function KnowledgeBasePage() {
-  const [state, formAction] = useFormState(
+  const [state, formAction] = useActionState(
     getKnowledgeBaseSummary,
     initialState
   );
