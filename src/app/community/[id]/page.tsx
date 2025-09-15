@@ -1,7 +1,6 @@
 
 "use client";
     
-import { forumPosts } from "@/lib/data";
 import { notFound, useParams } from "next/navigation";
 import Image from "next/image";
 import {
@@ -15,12 +14,15 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/hooks/use-language";
+import { ForumPost } from "@/lib/data";
 
 export default function CommunityPostPage() {
   const params = useParams();
-  const id = Array.isArray(params.id) ? params.id[0] : params.id;
-  const post = forumPosts.find((p) => p.id === id);
   const { t } = useLanguage();
+  const id = Array.isArray(params.id) ? params.id[0] : params.id;
+  const forumPosts: ForumPost[] = JSON.parse(t('forum_posts_json'));
+  const post = forumPosts.find((p) => p.id === id);
+  
 
   if (!post) {
     notFound();

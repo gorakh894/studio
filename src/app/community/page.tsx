@@ -3,7 +3,6 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { forumPosts } from "@/lib/data";
 import {
   Card,
   CardContent,
@@ -16,9 +15,12 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { MessageSquare } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
+import { ForumPost } from "@/lib/data";
 
 export default function CommunityPage() {
   const { t } = useLanguage();
+  const forumPosts: ForumPost[] = JSON.parse(t('forum_posts_json'));
+
   return (
      <div
       className="bg-cover bg-center bg-no-repeat p-8 rounded-lg"
