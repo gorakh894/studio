@@ -5,7 +5,7 @@
  *
  * - predictCropDisease - A function that handles the crop disease prediction process.
  * - PredictCropDiseaseInput - The input type for the predictCropDisease function.
- * - PredictCropDiseaseOutput - The return type for the predictCropDisease function.
+ * - PredictCropDiseaseOutput - The return type for the predictCropdisease function.
  */
 
 import {ai} from '@/ai/genkit';
@@ -17,6 +17,7 @@ const PredictCropDiseaseInputSchema = z.object({
     .describe(
       "A photo of a crop, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
     ),
+    language: z.string().describe('The language for the response (e.g., "en", "es", "hi").'),
 });
 export type PredictCropDiseaseInput = z.infer<typeof PredictCropDiseaseInputSchema>;
 
@@ -40,6 +41,7 @@ const prompt = ai.definePrompt({
   Photo: {{media url=photoDataUri}}
 
   Based on the image, provide the disease prediction, a confidence level (0-1), and recommendations for addressing the disease.
+  The response must be in the following language: {{{language}}}.
   Format the output as a JSON object with 'diseasePrediction', 'confidence', and 'recommendations' fields.`,
 });
 

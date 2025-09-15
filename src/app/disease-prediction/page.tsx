@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useMemo, useEffect, useRef, useActionState } from "react";
+import { useState, useEffect, useRef, useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import Image from "next/image";
 import { predictCropDiseaseAction } from "@/lib/actions";
@@ -38,6 +38,7 @@ function SubmitButton() {
 }
 
 export default function DiseasePredictionPage() {
+  const { t, language } = useLanguage();
   const [state, formAction] = useActionState(
     predictCropDiseaseAction,
     initialState
@@ -47,7 +48,6 @@ export default function DiseasePredictionPage() {
   const [isDragging, setIsDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
-  const { t } = useLanguage();
 
   useEffect(() => {
     if (!file) {
@@ -184,6 +184,11 @@ export default function DiseasePredictionPage() {
                     onChange={handleFileChange}
                     required
                     className="hidden"
+                />
+                 <Input
+                  type="hidden"
+                  name="language"
+                  value={language}
                 />
               {preview && (
                 <div className="relative mt-4">

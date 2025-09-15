@@ -83,11 +83,13 @@ async function fileToDataUri(file: File) {
 
 const diseaseSchema = z.object({
   'crop-image': z.instanceof(File).refine(file => file.size > 0, 'Image is required.'),
+  language: z.string(),
 });
 
 export async function predictCropDiseaseAction(prevState: any, formData: FormData) {
   const validatedFields = diseaseSchema.safeParse({
     'crop-image': formData.get("crop-image"),
+    language: formData.get("language"),
   });
   
   if (!validatedFields.success) {
@@ -101,6 +103,7 @@ export async function predictCropDiseaseAction(prevState: any, formData: FormDat
     const photoDataUri = await fileToDataUri(validatedFields.data['crop-image']);
     const result = await predictCropDisease({
       photoDataUri,
+      language: validatedFields.data.language,
     });
     return { data: result, error: null };
   } catch (error) {
