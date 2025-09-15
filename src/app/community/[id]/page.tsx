@@ -2,7 +2,7 @@
 "use client";
     
 import { forumPosts } from "@/lib/data";
-import { notFound } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
 import Image from "next/image";
 import {
   Card,
@@ -16,12 +16,10 @@ import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/hooks/use-language";
 
-export default function CommunityPostPage({
-  params,
-}: {
-  params: { id: string };
-}) {
-  const post = forumPosts.find((p) => p.id === params.id);
+export default function CommunityPostPage() {
+  const params = useParams();
+  const id = Array.isArray(params.id) ? params.id[0] : params.id;
+  const post = forumPosts.find((p) => p.id === id);
   const { t } = useLanguage();
 
   if (!post) {
