@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useRef, useEffect } from "react";
@@ -116,8 +117,18 @@ export default function DashboardPage() {
       const botMessage: Message = { role: "bot", content: response.reply, timestamp: new Date().toISOString() };
 
       if (!isAudioMuted) {
+        try {
           const audioResponse = await textToSpeech(response.reply);
           botMessage.audioDataUri = audioResponse.audioDataUri;
+        } catch (audioError) {
+          console.error("Failed to generate text-to-speech audio:", audioError);
+          // Still show the text response even if audio fails
+          toast({
+            variant: "destructive",
+            title: "Audio Generation Failed",
+            description: "Could not generate audio. You may have exceeded your API quota.",
+          });
+        }
       }
       
       setMessages((prev) => [...prev, botMessage]);
