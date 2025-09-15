@@ -72,13 +72,13 @@ export default function RootLayout({
                   <span className="sr-only">Toggle navigation menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left">
+              <SheetContent side="left" className="bg-primary text-primary-foreground">
                 <nav className="grid gap-6 text-lg font-medium">
                   <Link
                     href="#"
-                    className="flex items-center gap-2 text-lg font-semibold text-primary"
+                    className="flex items-center gap-2 text-lg font-semibold text-primary-foreground"
                   >
-                    <Leaf className="h-6 w-6 text-primary" />
+                    <Leaf className="h-6 w-6" />
                      <span className="">AgriAssist AI</span>
                   </Link>
                   <NavMenu />
