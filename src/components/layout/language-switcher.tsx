@@ -1,3 +1,4 @@
+
 "use client";
 import {
   DropdownMenu,
@@ -22,9 +23,9 @@ export function LanguageSwitcher() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={() => setLanguage('en')}>English</DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setLanguage('mr')}>Marathi</DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setLanguage('hi')}>Hindi</DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setLanguage('ta')}>Tamil</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setLanguage('mr')}>मराठी</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setLanguage('hi')}>हिन्दी</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setLanguage('ta')}>தமிழ்</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
