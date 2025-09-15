@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo, useEffect, useRef } from "react";
@@ -19,6 +20,7 @@ import { UploadCloud, X, Bot, Leaf, ShieldCheck, Zap } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/hooks/use-language";
 
 const initialState = {
   data: null,
@@ -27,9 +29,10 @@ const initialState = {
 
 function SubmitButton() {
   const { pending } = useFormStatus();
+  const { t } = useLanguage();
   return (
     <Button type="submit" disabled={pending} className="w-full">
-      {pending ? "Analyzing..." : "Predict Disease"}
+      {pending ? t('analyzing') : t('predictDisease')}
     </Button>
   );
 }
@@ -44,6 +47,7 @@ export default function DiseasePredictionPage() {
   const [isDragging, setIsDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (!file) {
@@ -99,8 +103,8 @@ export default function DiseasePredictionPage() {
       } else {
         toast({
             variant: "destructive",
-            title: "Invalid file type",
-            description: "Please drop an image file.",
+            title: t('invalidFileType'),
+            description: t('pleaseDropImage'),
         });
       }
     }
@@ -110,11 +114,11 @@ export default function DiseasePredictionPage() {
     if (state.error) {
       toast({
         variant: "destructive",
-        title: "An error occurred",
+        title: t('errorOccurred'),
         description: state.error,
       });
     }
-  }, [state.error, toast]);
+  }, [state.error, toast, t]);
 
   const clearFile = () => {
       setFile(null);
@@ -133,11 +137,10 @@ export default function DiseasePredictionPage() {
     <div className="container mx-auto p-0">
       <div className="mb-6 bg-white/80 dark:bg-black/80 p-4 rounded-lg">
         <h1 className="text-3xl font-bold tracking-tight font-headline">
-          AI Crop Disease Prediction
+          {t('diseasePredictionTitle')}
         </h1>
         <p className="text-muted-foreground">
-          Upload an image of a crop leaf to get an AI-powered disease
-          prediction.
+          {t('diseasePredictionDescription')}
         </p>
       </div>
 
@@ -149,7 +152,7 @@ export default function DiseasePredictionPage() {
       >
         <Card className={cn("shadow-lg bg-white/90 dark:bg-black/90", !state.data && "max-w-xl mx-auto w-full")}>
           <CardHeader>
-            <CardTitle>Upload Crop Image</CardTitle>
+            <CardTitle>{t('uploadCropImage')}</CardTitle>
           </CardHeader>
           <form action={formAction}>
             <CardContent className="space-y-4">
@@ -167,8 +170,8 @@ export default function DiseasePredictionPage() {
                 >
                   <div className="flex flex-col items-center gap-2 text-muted-foreground">
                     <UploadCloud className="h-10 w-10" />
-                    <p className="font-semibold">Drag & drop an image here</p>
-                    <p className="text-sm">or click to browse</p>
+                    <p className="font-semibold">{t('dragAndDrop')}</p>
+                    <p className="text-sm">{t('orClickToBrowse')}</p>
                   </div>
                 </div>
               )}
@@ -213,14 +216,14 @@ export default function DiseasePredictionPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2 font-headline">
                 <Bot className="h-6 w-6 text-primary" />
-                Analysis Result
+                {t('analysisResult')}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               <div>
                 <h3 className="font-semibold flex items-center gap-2 mb-2">
                   <Leaf className="h-5 w-5 text-accent" />
-                  Predicted Disease
+                  {t('predictedDisease')}
                 </h3>
                 <p className="text-lg font-bold text-primary">
                   {state.data.diseasePrediction}
@@ -230,7 +233,7 @@ export default function DiseasePredictionPage() {
               <div>
                 <h3 className="font-semibold flex items-center gap-2 mb-2">
                   <ShieldCheck className="h-5 w-5 text-accent" />
-                  Confidence Score
+                  {t('confidenceScore')}
                 </h3>
                 <div className="flex items-center gap-4">
                   <Progress value={state.data.confidence * 100} className="w-full" />
@@ -243,7 +246,7 @@ export default function DiseasePredictionPage() {
               <div>
                 <h3 className="font-semibold flex items-center gap-2 mb-2">
                   <Zap className="h-5 w-5 text-accent" />
-                  Recommendations
+                  {t('recommendations')}
                 </h3>
                 <p className="text-muted-foreground whitespace-pre-wrap font-body">
                   {state.data.recommendations}

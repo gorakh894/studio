@@ -1,3 +1,6 @@
+
+"use client";
+    
 import { forumPosts } from "@/lib/data";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -11,6 +14,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
+import { useLanguage } from "@/hooks/use-language";
 
 export default function CommunityPostPage({
   params,
@@ -18,6 +22,7 @@ export default function CommunityPostPage({
   params: { id: string };
 }) {
   const post = forumPosts.find((p) => p.id === params.id);
+  const { t } = useLanguage();
 
   if (!post) {
     notFound();
@@ -41,7 +46,7 @@ export default function CommunityPostPage({
               <AvatarFallback>{post.author.charAt(0)}</AvatarFallback>
             </Avatar>
             <span>
-              By {post.author} &middot; {post.date}
+              {t('by')} {post.author} &middot; {post.date}
             </span>
           </div>
            <div className="flex gap-2 pt-2">
@@ -60,7 +65,7 @@ export default function CommunityPostPage({
       </Card>
 
       <div className="mt-8 bg-white/80 dark:bg-black/80 p-6 rounded-lg">
-        <h2 className="text-2xl font-bold mb-4 font-headline">Comments ({post.comments.length})</h2>
+        <h2 className="text-2xl font-bold mb-4 font-headline">{t('comments')} ({post.comments.length})</h2>
         <div className="space-y-6">
           {post.comments.map((comment, index) => (
             <Card key={index} className="bg-background/50">

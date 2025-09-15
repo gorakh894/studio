@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useFormState, useFormStatus } from "react-dom";
@@ -17,6 +18,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { useEffect } from "react";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/hooks/use-language";
 
 const initialState = {
   data: null,
@@ -25,9 +27,10 @@ const initialState = {
 
 function SubmitButton() {
   const { pending } = useFormStatus();
+  const { t } = useLanguage();
   return (
     <Button type="submit" disabled={pending} className="w-full sm:w-auto">
-      {pending ? "Generating Advice..." : "Get Advice"}
+      {pending ? t('generatingAdvice') : t('getAdvice')}
     </Button>
   );
 }
@@ -38,13 +41,14 @@ export default function PersonalizedAdvicePage() {
     initialState
   );
   const { toast } = useToast();
+  const { t } = useLanguage();
   
   const handleCopy = () => {
     if (state.data?.advice) {
       navigator.clipboard.writeText(state.data.advice);
       toast({
-        title: "Copied to clipboard!",
-        description: "The AI advice has been copied.",
+        title: t('copiedToClipboard'),
+        description: t('adviceCopied'),
       });
     }
   };
@@ -53,11 +57,11 @@ export default function PersonalizedAdvicePage() {
     if (state.error) {
       toast({
         variant: "destructive",
-        title: "An error occurred",
+        title: t('errorOccurred'),
         description: state.error,
       });
     }
-  }, [state.error, toast]);
+  }, [state.error, toast, t]);
 
   return (
      <div
@@ -68,10 +72,10 @@ export default function PersonalizedAdvicePage() {
     <div className="container mx-auto p-0">
       <div className="mb-6 bg-white/80 dark:bg-black/80 p-4 rounded-lg">
         <h1 className="text-3xl font-bold tracking-tight font-headline">
-          Personalized Advisory
+          {t('personalizedAdviceTitle')}
         </h1>
         <p className="text-muted-foreground">
-          Fill in the details below to receive tailored advice for your farm.
+          {t('personalizedAdviceDescription')}
         </p>
       </div>
 
@@ -83,35 +87,35 @@ export default function PersonalizedAdvicePage() {
       >
          <Card className={cn("shadow-lg bg-white/90 dark:bg-black/90", !state.data && "max-w-xl mx-auto w-full")}>
           <CardHeader>
-            <CardTitle>Your Farming Details</CardTitle>
+            <CardTitle>{t('yourFarmingDetails')}</CardTitle>
           </CardHeader>
           <CardContent>
             <form action={formAction} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="query">Your Question</Label>
+                <Label htmlFor="query">{t('yourQuestion')}</Label>
                 <Textarea
                   id="query"
                   name="query"
-                  placeholder="e.g., My corn leaves are turning yellow. What should I do?"
+                  placeholder={t('yourQuestionPlaceholder')}
                   className="min-h-[100px]"
                   required
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="cropType">Crop Type</Label>
+                <Label htmlFor="cropType">{t('cropType')}</Label>
                 <Input
                   id="cropType"
                   name="cropType"
-                  placeholder="e.g., Corn, Wheat, Soybeans"
+                  placeholder={t('cropTypePlaceholder')}
                   required
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="region">Region</Label>
+                <Label htmlFor="region">{t('region')}</Label>
                 <Input
                   id="region"
                   name="region"
-                  placeholder="e.g., Midwest USA, Punjab India"
+                  placeholder={t('regionPlaceholder')}
                   required
                 />
               </div>
@@ -129,15 +133,15 @@ export default function PersonalizedAdvicePage() {
                 <div>
                   <CardTitle className="flex items-center gap-2 text-2xl font-bold tracking-tight font-headline">
                     <Bot className="h-6 w-6 text-primary" />
-                    Personalized Advice
+                    {t('aiAdvice')}
                   </CardTitle>
                   <CardDescription>
-                    Here are some recommendations for your situation.
+                    {t('aiAdviceDescription')}
                   </CardDescription>
                 </div>
                 <Button variant="ghost" size="icon" onClick={handleCopy}>
                   <ClipboardCopy className="h-5 w-5" />
-                  <span className="sr-only">Copy advice</span>
+                  <span className="sr-only">{t('copyAdvice')}</span>
                 </Button>
               </div>
             </CardHeader>

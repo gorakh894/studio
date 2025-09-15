@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -26,6 +27,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/hooks/use-language";
 
 interface Message {
   role: "user" | "bot";
@@ -36,6 +38,7 @@ interface Message {
 export default function HistoryPage() {
   const [history, setHistory] = useState<Message[]>([]);
   const [isClient, setIsClient] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     setIsClient(true);
@@ -72,29 +75,29 @@ export default function HistoryPage() {
        <div className="mb-6 flex justify-between items-center bg-white/80 dark:bg-black/80 p-4 rounded-lg">
         <div>
             <h1 className="text-3xl font-bold tracking-tight font-headline">
-            Chat History
+            {t('historyTitle')}
             </h1>
             <p className="text-muted-foreground">
-            Review your past conversations with Agri-Chatbot.
+            {t('historyDescription')}
             </p>
         </div>
          <AlertDialog>
           <AlertDialogTrigger asChild>
             <Button variant="destructive" disabled={history.length === 0}>
                 <Trash2 className="h-4 w-4 mr-2" />
-                Clear History
+                {t('clearHistory')}
             </Button>
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+              <AlertDialogTitle>{t('areYouSure')}</AlertDialogTitle>
               <AlertDialogDescription>
-                This action cannot be undone. This will permanently delete your chat history.
+                {t('clearHistoryWarning')}
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction onClick={handleClearHistory}>Continue</AlertDialogAction>
+              <AlertDialogCancel>{t('cancel')}</AlertDialogCancel>
+              <AlertDialogAction onClick={handleClearHistory}>{t('continue')}</AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
@@ -108,8 +111,8 @@ export default function HistoryPage() {
                  <div className="flex justify-center items-center h-full pt-20">
                   <div className="text-center text-muted-foreground">
                     <Bot className="h-12 w-12 mx-auto mb-4" />
-                    <p>No chat history found.</p>
-                    <p>Your conversations on the dashboard will appear here.</p>
+                    <p>{t('noHistory')}</p>
+                    <p>{t('noHistoryDescription')}</p>
                   </div>
                 </div>
               ) : (

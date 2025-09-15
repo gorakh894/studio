@@ -1,3 +1,6 @@
+
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { forumPosts } from "@/lib/data";
@@ -12,8 +15,10 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { MessageSquare } from "lucide-react";
+import { useLanguage } from "@/hooks/use-language";
 
 export default function CommunityPage() {
+  const { t } = useLanguage();
   return (
      <div
       className="bg-cover bg-center bg-no-repeat p-8 rounded-lg"
@@ -23,10 +28,10 @@ export default function CommunityPage() {
     <div className="container mx-auto p-0">
       <div className="mb-6 bg-white/80 dark:bg-black/80 p-4 rounded-lg">
         <h1 className="text-3xl font-bold tracking-tight font-headline">
-          Community Forum
+          {t('communityPageTitle')}
         </h1>
         <p className="text-muted-foreground">
-          Ask questions, share advice, and connect with fellow farmers.
+          {t('communityPageDescription')}
         </p>
       </div>
 
@@ -45,7 +50,7 @@ export default function CommunityPage() {
                   <div>
                     <CardTitle className="text-xl font-headline">{post.title}</CardTitle>
                     <CardDescription>
-                      By {post.author} &middot; {post.date}
+                      {t('by')} {post.author} &middot; {post.date}
                     </CardDescription>
                   </div>
                 </div>
@@ -65,7 +70,7 @@ export default function CommunityPage() {
                 </div>
                 <div className="flex items-center gap-2 text-muted-foreground">
                   <MessageSquare className="w-4 h-4" />
-                  <span>{post.comments.length} comments</span>
+                  <span>{post.comments.length} {t('comments')}</span>
                 </div>
               </CardFooter>
             </Card>

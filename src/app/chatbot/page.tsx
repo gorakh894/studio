@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useRef, useEffect } from "react";
@@ -16,6 +17,7 @@ import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/hooks/use-language";
 
 interface Message {
   role: "user" | "bot";
@@ -27,6 +29,7 @@ export default function ChatbotPage() {
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const { t } = useLanguage();
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,7 +48,7 @@ export default function ChatbotPage() {
       console.error("Failed to get response from AI:", error);
       const errorMessage: Message = {
         role: "bot",
-        content: "Sorry, I'm having trouble connecting. Please try again later.",
+        content: t('chatbotError'),
       };
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
@@ -71,10 +74,10 @@ export default function ChatbotPage() {
     <div className="container mx-auto p-0 h-[calc(100vh-120px)] flex flex-col">
        <div className="mb-6 bg-white/80 dark:bg-black/80 p-4 rounded-lg">
         <h1 className="text-3xl font-bold tracking-tight font-headline">
-          Agri-Chatbot
+          {t('chatbotPageTitle')}
         </h1>
         <p className="text-muted-foreground">
-          Your AI assistant for all farming questions.
+          {t('chatbotPageDescription')}
         </p>
       </div>
 
@@ -133,13 +136,13 @@ export default function ChatbotPage() {
             <Input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about crop rotation, pest control, etc."
+              placeholder={t('inputPlaceholder')}
               className="flex-1"
               disabled={isLoading}
             />
             <Button type="submit" size="icon" disabled={isLoading || !input.trim()}>
               <Send className="h-4 w-4" />
-              <span className="sr-only">Send</span>
+              <span className="sr-only">{t('send')}</span>
             </Button>
           </form>
         </CardFooter>
