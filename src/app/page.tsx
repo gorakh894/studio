@@ -3,6 +3,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { Bot, User, Send, Loader2, Mic, MicOff, Volume2, VolumeX } from "lucide-react";
+import Image from "next/image";
 import { agriChat } from "@/ai/flows/agri-chatbot";
 import { textToSpeech } from "@/ai/flows/text-to-speech";
 import { Button } from "@/components/ui/button";
@@ -198,7 +199,7 @@ export default function DashboardPage() {
                {messages.length === 0 && (
                 <div className="flex justify-center items-center h-full">
                   <div className="text-center text-muted-foreground">
-                    <Bot className="h-12 w-12 mx-auto mb-4" />
+                    <Image src="https://storage.googleapis.com/agent-tools-dev.appspot.com/production-tool-assets/logo-1721200055726.png" alt="bot" width="48" height="48" className="mx-auto mb-4" />
                     <p>{t('welcomeToAgriChatbot')}</p>
                     <p>{t('chatbotWelcomeMessage')}</p>
                   </div>

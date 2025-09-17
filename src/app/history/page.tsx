@@ -4,6 +4,7 @@
 import { useState, useEffect } from "react";
 import { formatDistanceToNow } from 'date-fns';
 import { Bot, User, Trash2 } from "lucide-react";
+import Image from "next/image";
 import {
   Card,
   CardContent,
@@ -110,7 +111,7 @@ export default function HistoryPage() {
               {history.length === 0 ? (
                  <div className="flex justify-center items-center h-full pt-20">
                   <div className="text-center text-muted-foreground">
-                    <Bot className="h-12 w-12 mx-auto mb-4" />
+                    <Image src="https://storage.googleapis.com/agent-tools-dev.appspot.com/production-tool-assets/logo-1721200055726.png" alt="bot" width="48" height="48" className="mx-auto mb-4" />
                     <p>{t('noHistory')}</p>
                     <p>{t('noHistoryDescription')}</p>
                   </div>
