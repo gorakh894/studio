@@ -1,9 +1,9 @@
 
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
-import { Bot, BookOpen, Search, ClipboardCopy } from "lucide-react";
+import { Bot, BookOpen, Search, ClipboardCopy, Mic, MicOff } from "lucide-react";
 import { getKnowledgeBaseSummary } from "@/lib/actions";
 import { Button } from "@/components/ui/button";
 import {
@@ -45,7 +45,61 @@ export default function KnowledgeBasePage() {
     initialState
   );
   const { toast } = useToast();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const [query, setQuery] = useState("");
+  const [isRecording, setIsRecording] = useState(false);
+  const recognitionRef = useRef<any>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+
+
+  useEffect(() => {
+    // @ts-ignore
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      recognitionRef.current = new SpeechRecognition();
+      recognitionRef.current.continuous = false;
+      recognitionRef.current.interimResults = false;
+      recognitionRef.current.lang = language;
+
+      recognitionRef.current.onstart = () => {
+        setIsRecording(true);
+      };
+
+      recognitionRef.current.onend = () => {
+        setIsRecording(false);
+      };
+
+      recognitionRef.current.onresult = (event: any) => {
+        const transcript = event.results[0][0].transcript;
+        setQuery(transcript);
+        // Automatically submit form after voice input
+         if (formRef.current) {
+            const formData = new FormData(formRef.current);
+            formData.set('query', transcript);
+            formAction(formData);
+        }
+      };
+
+      recognitionRef.current.onerror = (event: any) => {
+        console.error("Speech recognition error", event.error);
+        toast({
+          variant: "destructive",
+          title: t('voiceError'),
+          description: `${t('couldNotUnderstandAudio')} Error: ${event.error}`,
+        });
+        setIsRecording(false);
+      };
+    }
+  }, [toast, t, language, formAction]);
+  
+  const handleVoiceRecording = () => {
+    if (isRecording) {
+      recognitionRef.current?.stop();
+    } else {
+      recognitionRef.current?.start();
+    }
+  };
+
 
   const handleCopy = () => {
     if (state.data?.summary) {
@@ -92,14 +146,28 @@ export default function KnowledgeBasePage() {
                 <CardTitle>{t('askQuestion')}</CardTitle>
                 <CardDescription>{t('askQuestionDescription')}</CardDescription>
             </CardHeader>
-            <form action={formAction}>
+            <form ref={formRef} action={formAction}>
                 <CardContent>
-                    <Input
-                        id="query"
-                        name="query"
-                        placeholder={t('knowledgeBasePlaceholder')}
-                        required
-                    />
+                    <div className="flex items-center gap-2">
+                        <Input
+                            id="query"
+                            name="query"
+                            placeholder={t('knowledgeBasePlaceholder')}
+                            required
+                            value={query}
+                            onChange={(e) => setQuery(e.target.value)}
+                        />
+                         <Button
+                            type="button"
+                            size="icon"
+                            onClick={handleVoiceRecording}
+                            variant={isRecording ? 'destructive' : 'outline'}
+                            disabled={!recognitionRef.current}
+                        >
+                            {isRecording ? <MicOff /> : <Mic />}
+                            <span className="sr-only">{isRecording ? t('stopRecording') : t('startRecording')}</span>
+                        </Button>
+                    </div>
                 </CardContent>
                 <CardFooter className="justify-end">
                     <SubmitButton />
