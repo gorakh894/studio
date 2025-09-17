@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import { NavMenu } from "@/components/layout/nav-menu";
 import { UserNav } from "@/components/layout/user-nav";
@@ -75,7 +76,7 @@ export default function RootLayout({
                   <span className="sr-only">Toggle navigation menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="bg-primary text-primary-foreground w-3/5">
+              <SheetContent side="left" className="bg-primary text-primary-foreground w-4/5">
                 <SheetHeader className="p-0 text-left">
                   <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
                   <SheetDescription className="sr-only">
