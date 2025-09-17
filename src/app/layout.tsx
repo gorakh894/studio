@@ -89,7 +89,7 @@ export default function RootLayout({
                     className="flex items-center gap-2 text-lg font-semibold text-primary-foreground"
                   >
                     <Leaf className="h-6 w-6" />
-                     <span className="">KrushiMitra AI</span>
+                     <span className="sr-only">KrushiMitra AI</span>
                   </Link>
                   <NavMenu />
                 </nav>
