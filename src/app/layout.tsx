@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { NavMenu } from "@/components/layout/nav-menu";
 import { UserNav } from "@/components/layout/user-nav";
@@ -38,10 +37,6 @@ export default function RootLayout({
           rel="preconnect"
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=PT+Sans&display=swap"
-          rel="stylesheet"
         />
         <link
           href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap"

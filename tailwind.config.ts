@@ -17,8 +17,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        body: ["PT Sans", "sans-serif"],
-        headline: ["PT Sans", "sans-serif"],
+        body: ["Times New Roman", "Times", "serif"],
+        headline: ["Times New Roman", "Times", "serif"],
         code: ["Source Code Pro", "monospace"],
       },
       colors: {
