@@ -70,11 +70,11 @@ export default function PersonalizedAdvicePage() {
       data-ai-hint="farmer tractor"
     >
     <div className="container mx-auto p-0">
-      <div className="mb-6 bg-white/80 dark:bg-black/80 p-4 rounded-lg">
+      <div className="mb-6 p-4 rounded-lg text-background">
         <h1 className="text-3xl font-bold tracking-tight font-headline">
           {t('personalizedAdviceTitle')}
         </h1>
-        <p className="text-muted-foreground">
+        <p className="text-background/80">
           {t('personalizedAdviceDescription')}
         </p>
       </div>
