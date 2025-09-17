@@ -19,6 +19,7 @@
     "voiceError": "Voice Error",
     "couldNotUnderstandAudio": "Could not understand audio. Please try again.",
     "chatbotError": "Sorry, I'm having trouble connecting. Please try again later.",
+    "chatbotOverloaded": "The AI is currently overloaded. Please try again in a few moments.",
     "knowledgeBase": "Knowledge Base",
     "knowledgeBaseDescription": "Search our curated database for expert agricultural information.",
     "askQuestion": "Ask a question",

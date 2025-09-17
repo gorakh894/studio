@@ -44,11 +44,15 @@ export default function ChatbotPage() {
       const response = await agriChat({ query: input });
       const botMessage: Message = { role: "bot", content: response.reply };
       setMessages((prev) => [...prev, botMessage]);
-    } catch (error) {
+    } catch (error: any) {
       console.error("Failed to get response from AI:", error);
+      let errorMessageContent = t('chatbotError');
+      if (error.message && error.message.includes('503')) {
+        errorMessageContent = t('chatbotOverloaded');
+      }
       const errorMessage: Message = {
         role: "bot",
-        content: t('chatbotError'),
+        content: errorMessageContent,
       };
       setMessages((prev) => [...prev, errorMessage]);
     } finally {

@@ -133,11 +133,15 @@ export default function DashboardPage() {
       
       setMessages((prev) => [...prev, botMessage]);
 
-    } catch (error) {
+    } catch (error: any) {
       console.error("Failed to get response from AI:", error);
+      let errorMessageContent = t('chatbotError');
+      if (error.message && error.message.includes('503')) {
+        errorMessageContent = t('chatbotOverloaded');
+      }
       const errorMessage: Message = {
         role: "bot",
-        content: t('chatbotError'),
+        content: errorMessageContent,
         timestamp: new Date().toISOString()
       };
       setMessages((prev) => [...prev, errorMessage]);
