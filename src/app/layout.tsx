@@ -20,7 +20,7 @@ import { LanguageProvider } from "@/hooks/use-language";
 
 
 export const metadata: Metadata = {
-  title: "AgriAssist AI",
+  title: "KrushiMitra AI",
   description: "AI-Based Farmer Query Support and Advisory System",
 };
 
@@ -57,8 +57,8 @@ export default function RootLayout({
                 className="flex items-center gap-2 text-lg font-semibold md:text-base"
               >
                 <Leaf className="h-6 w-6 text-primary-foreground" />
-                <span className="hidden lg:flex">AgriAssist AI</span>
-                <span className="sr-only">AgriAssist AI</span>
+                <span className="hidden lg:flex">KrushiMitra AI</span>
+                <span className="sr-only">KrushiMitra AI</span>
               </Link>
               <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
                 <NavMenu />
@@ -88,7 +88,7 @@ export default function RootLayout({
                     className="flex items-center gap-2 text-lg font-semibold text-primary-foreground"
                   >
                     <Leaf className="h-6 w-6" />
-                     <span className="">AgriAssist AI</span>
+                     <span className="">KrushiMitra AI</span>
                   </Link>
                   <NavMenu />
                 </nav>
