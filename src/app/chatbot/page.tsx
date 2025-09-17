@@ -46,13 +46,9 @@ export default function ChatbotPage() {
       setMessages((prev) => [...prev, botMessage]);
     } catch (error: any) {
       console.error("Failed to get response from AI:", error);
-      let errorMessageContent = t('chatbotError');
-      if (error.message && error.message.includes('503')) {
-        errorMessageContent = t('chatbotOverloaded');
-      }
       const errorMessage: Message = {
         role: "bot",
-        content: errorMessageContent,
+        content: t('chatbotError'),
       };
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
